@@ -1,0 +1,173 @@
+#animatedBackground {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.parallax-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background-repeat: repeat-x;
+}
+
+.layer-1 {
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
+        linear-gradient(180deg, #0a0a0a 0%, #1e1b4b 100%);
+    z-index: 1;
+}
+
+.layer-2 {
+    background: 
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 100px,
+            rgba(139, 92, 246, 0.05) 100px,
+            rgba(139, 92, 246, 0.05) 200px
+        );
+    z-index: 2;
+    animation: moveBackground 40s linear infinite;
+}
+
+.layer-3 {
+    background: 
+        radial-gradient(circle at 50% 50%, rgba(192, 132, 252, 0.05) 0%, transparent 70%),
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 50px,
+            rgba(168, 85, 247, 0.03) 50px,
+            rgba(168, 85, 247, 0.03) 100px
+        );
+    z-index: 3;
+    animation: moveBackground 60s linear infinite;
+}
+
+.ground {
+    background: 
+        linear-gradient(0deg, #1a1a2e 0%, transparent 100%),
+        repeating-linear-gradient(
+            90deg,
+            #2d2d42,
+            #2d2d42 80px,
+            #37375a 80px,
+            #37375a 160px
+        );
+    height: 30%;
+    bottom: 0;
+    top: auto;
+    z-index: 4;
+    animation: moveBackground 20s linear infinite;
+}
+
+@keyframes moveBackground {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.character {
+    position: absolute;
+    bottom: 15%;
+    left: 10%;
+    width: 80px;
+    height: 120px;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    border-radius: 40% 40% 20% 20%;
+    z-index: 5;
+    animation: run 0.6s steps(2) infinite;
+    box-shadow: 
+        0 0 30px var(--accent-primary),
+        inset -5px -5px 10px rgba(0, 0, 0, 0.3);
+}
+
+.character::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 40px;
+    background: inherit;
+    top: -20px;
+    left: 30px;
+    border-radius: 50% 50% 0 0;
+    box-shadow: inset -2px -2px 5px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes run {
+    0%, 100% { 
+        transform: translateY(0px) rotate(0deg); 
+        box-shadow: 
+            0 0 30px var(--accent-primary),
+            inset -5px -5px 10px rgba(0, 0, 0, 0.3);
+    }
+    50% { 
+        transform: translateY(-15px) rotate(5deg);
+        box-shadow: 
+            0 0 40px var(--accent-secondary),
+            inset -3px -3px 8px rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* Floating Particles */
+.floating-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.floating-particles::before,
+.floating-particles::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--accent-tertiary);
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+}
+
+.floating-particles::before {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-particles::after {
+    top: 60%;
+    left: 80%;
+    animation-delay: 3s;
+}
+
+@keyframes float {
+    0%, 100% { 
+        transform: translateY(0px) translateX(0px);
+        opacity: 0.7;
+    }
+    25% { 
+        transform: translateY(-20px) translateX(10px);
+        opacity: 1;
+    }
+    50% { 
+        transform: translateY(-40px) translateX(20px);
+        opacity: 0.7;
+    }
+    75% { 
+        transform: translateY(-20px) translateX(30px);
+        opacity: 0.4;
+    }
+}
+
+/* Add more particles with JavaScript */

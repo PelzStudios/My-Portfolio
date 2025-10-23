@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Oluwasemilore — Game Developer & UI/UX</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/background.css">
+    
+    <!-- CDN libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div id="animatedBackground">
+        <div class="parallax-layer layer-1" data-speed="0.1"></div>
+        <div class="parallax-layer layer-2" data-speed="0.3"></div>
+        <div class="parallax-layer layer-3" data-speed="0.5"></div>
+        <div class="parallax-layer ground" data-speed="1"></div>
+        <div class="character" id="runningCharacter"></div>
+        <div class="floating-particles" id="floatingParticles"></div>
+    </div>
+
+    <!-- Custom cursor -->
+    <div class="cursor" id="cursor">
+        <div class="cursor-ring"></div>
+        <div class="cursor-dot"></div>
+        <div class="cursor-trail"></div>
+    </div>
+
+    <!-- Custom Navigation -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-wrap">
+            <div class="nav-logo">
+                <span class="logo-icon">🎮</span>
+                <span class="logo-text">PelzOMG</span>
+            </div>
+            <div class="nav-links">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#resume" class="nav-link">Resume</a>
+                <a href="#instructor" class="nav-link">Teaching</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-mobile-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+        <div class="wrap">
+            <div class="hero">
+                <div class="hero-left">
+                    <div class="role">Game Developer • UI/UX Designer • Instructor</div>
+                    <h1>Oluwasemilore Oluwawapelumi Ademo</h1>
+                    <div class="tagline">
+                        I craft colorful, fast-paced endless runners and playful
+                        interfaces — scroll to run through my work.
+                    </div>
+                    <div class="hero-buttons">
+                        <a class="btn btn-primary" href="#projects">
+                            <span class="btn-icon">🎯</span>
+                            See Projects
+                        </a>
+                        <a class="btn btn-secondary" href="#contact">
+                            <span class="btn-icon">✉️</span>
+                            Contact Me
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div class="avatar-container floating">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar card">
+                            <img src="assets/images/Pelzman 1.jpg" alt="Profile picture of Oluwasemilore" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- About Section -->
+        <section id="about">
+            <div class="wrap">
+                <div class="section-title">
+                    <span class="section-icon">👨‍💻</span>
+                    About Me
+                </div>
+                <div class="card popup">
+                    <p>Hey, I'm Oluwasemilore Oluwawapelumi Ademo, a Game Developer and UI/UX Designer who loves turning ideas into interactive worlds and visually striking experiences. I'm all about blending creativity with design logic, making things not just look good, but feel right when you play or use them.</p>
+                    <p>Whether it's building games, designing interfaces, or experimenting with new concepts, I'm driven by curiosity, detail, and the excitement of creating something people can actually connect with.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <div class="wrap">
+                <div class="section-title">
+                    <span class="section-icon">🚀</span>
+                    Game Projects
+                </div>
+                <div class="projects-grid">
+                    <!-- Project: Eco Dash -->
+                    <article class="project card popup">
+                        <div class="thumb">
+                            <img src="assets/images/game eco.png" alt="Eco Dash Game Screenshot" class="project-image">
+                            <div class="image-placeholder">Eco Dash</div>
+                        </div>
+                        <div class="meta">
+                            <h3>🌿 Eco Dash</h3>
+                            <p>A vibrant 3D endless runner where players dash through lush environments collecting recyclables and dodging hazards. Speed climbs every run, rewarding skillful collectors with high scores and eco-badges.</p>
+                            <div class="links">
+                                <a class="btn" href="https://play.google.com/store/apps/details?id=com.PelzStudioLabs.EcoDash" target="_blank">Play on Google Play</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Key Rush -->
+                    <article class="project card popup">
+                        <div class="thumb">
+                            <img src="assets/images/game key rush.jpg" alt="Key Rush Game Screenshot" class="project-image">
+                            <div class="image-placeholder">Key Rush</div>
+                        </div>
+                        <div class="meta">
+                            <h3>⌨ Key Rush</h3>
+                            <p>An energetic 2D typing-speed game that tests reflex and accuracy. Words appear rapidly and players must type perfectly to survive and claim leaderboard glory.</p>
+                            <div class="links">
+                                <a class="btn" href="https://pelzomg.itch.io/key-rush" target="_blank">Play on itch.io</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Tidy Up -->
+                    <article class="project card popup">
+                        <div class="thumb">
+                            <img src="assets/images/game tidy.jpg" alt="Tidy Up Game Screenshot" class="project-image">
+                            <div class="image-placeholder">Tidy Up</div>
+                        </div>
+                        <div class="meta">
+                            <h3>🧹 Tidy Up</h3>
+                            <p>A fast-paced drag & drop sorter where colored items fall and players must quickly place them into correct bins. Precision and speed are rewarded as difficulty ramps up.</p>
+                            <div class="links">
+                                <a class="btn" href="https://pelzomg.itch.io/tidy-up" target="_blank">Play on itch.io</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Food Frenzy -->
+                    <article class="project card popup">
+                        <div class="thumb">
+                            <img src="assets/images/des food.jpg" alt="Food Frenzy Game Screenshot" class="project-image">
+                            <div class="image-placeholder">Food Frenzy</div>
+                        </div>
+                        <div class="meta">
+                            <h3>🍔 Food Frenzy</h3>
+                            <p>A colorful 2D endless runner focused on healthy choices. Avoid junk, collect greens, and survive as long as you can — with responsive controls and charming visuals.</p>
+                            <div class="links">
+                                <a class="btn" href="https://pelzomg.itch.io/food-frenzy" target="_blank">Play on itch.io</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Figma Projects -->
+                <div class="figma-section">
+                    <div class="section-title">
+                        <span class="section-icon">🎨</span>
+                        Figma Game Designs
+                    </div>
+                    <div class="figma-grid">
+                        <div class="figma-card card popup">
+                            <div class="figma-thumb">
+                                <img src="assets/images/des key rush.jpg" alt="Key Rush Figma Design" class="figma-image">
+                                <div class="image-placeholder">Key Rush Design</div>
+                            </div>
+                            <div class="figma-info">
+                                Key rush game design<br><small>Figma</small>
+                            </div>
+                        </div>
+                        <div class="figma-card card popup">
+                            <div class="figma-thumb">
+                                <img src="assets/images/des food frenz.jpg" alt="Food Frenzy Home Screen" class="figma-image">
+                                <div class="image-placeholder">Food Frenzy Home</div>
+                            </div>
+                            <div class="figma-info">
+                                Food frenzy home screen design<br><small>Figma</small>
+                            </div>
+                        </div>
+                        <div class="figma-card card popup">
+                            <div class="figma-thumb">
+                                <img src="assets/images/des food.jpg" alt="Food Frenzy Full Design" class="figma-image">
+                                <div class="image-placeholder">Food Frenzy Full</div>
+                            </div>
+                            <div class="figma-info">
+                                Characters, platforms & objects<br><small>Figma</small>
+                            </div>
+                        </div>
+                        <div class="figma-card card popup">
+                            <div class="figma-thumb">
+                                <img src="assets/images/des tidy up.jpg" alt="Tidy Up Home Screen" class="figma-image">
+                                <div class="image-placeholder">Tidy Up Home</div>
+                            </div>
+                            <div class="figma-info">
+                                Tidy Up home screen design<br><small>Figma</small>
+                            </div>
+                        </div>
+                        <div class="figma-card card popup">
+                            <div class="figma-thumb">
+                                <img src="assets/images/des tidy.jpg" alt="Tidy Up Game Assets" class="figma-image">
+                                <div class="image-placeholder">Tidy Up Game</div>
+                            </div>
+                            <div class="figma-info">
+                                Game art & UI assets<br><small>Figma</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <div class="wrap">
+                <div class="section-title">
+                    <span class="section-icon">⚡</span>
+                    Skills & Tools
+                </div>
+                <div class="card popup">
+                    <div class="skills-container">
+                        <div class="skill-category">
+                            <strong>Programming</strong>
+                            <div class="skills-list">
+                                <div class="skill-pill">Unity</div>
+                                <div class="skill-pill">C#</div>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <strong>Design</strong>
+                            <div class="skills-list">
+                                <div class="skill-pill">Figma</div>
+                                <div class="skill-pill">UI/UX Design</div>
+                                <div class="skill-pill">Game Design</div>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <strong>Tools</strong>
+                            <div class="skills-list">
+                                <div class="skill-pill">Git</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Dev Instructor Section -->
+        <section id="instructor">
+            <div class="wrap">
+                <div class="section-title">
+                    <span class="section-icon">👨‍🏫</span>
+                    Game Dev Instructor
+                </div>
+                
+                <div class="card popup">
+                    <p>I share my game development knowledge through workshops, mentorship, and educational content. Helping aspiring developers bring their ideas to life through Unity and game design principles.</p>
+                </div>
+
+                <!-- Add this inside the instructor section after the description -->
+                <div class="card popup" style="margin-top: 1.5rem;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; text-align: center;">
+                        <div>
+                            <div style="font-size: 2rem; color: var(--accent-primary);">50+</div>
+                            <div style="color: var(--text-secondary);">Students Taught</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 2rem; color: var(--accent-primary);">20+</div>
+                            <div style="color: var(--text-secondary);">Workshops</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 2rem; color: var(--accent-primary);">100%</div>
+                            <div style="color: var(--text-secondary);">Success Rate</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 2rem; color: var(--accent-primary);">4.9/5</div>
+                            <div style="color: var(--text-secondary);">Rating</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Workshop Proof -->
+                <div class="projects-grid" style="margin-top: 2rem;">
+                    <article class="project card popup">
+                        <div class="thumb">
+                            <img src="assets/images/workshop-1.jpg" alt="Game Dev Workshop Session" class="project-image">
+                            <div class="image-placeholder">Workshop Session</div>
+                        </div>
+                        <div class="meta">
+                            <h3>🎮 Live Workshop</h3>
+                            <p>Conducting hands-on Unity workshops teaching game mechanics, UI design, and optimization techniques to aspiring developers.</p>
+                            <div class="links">
+                                <a class="btn" href="assets/images/workshop-1.jpg" target="_blank">View Full Image</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project card popup">
+                        <div class="thumb">
+                            <img src="assets/images/tutorial-1.jpg" alt="Educational Content" class="project-image">
+                            <div class="image-placeholder">Tutorials</div>
+                        </div>
+                        <div class="meta">
+                            <h3>📚 Educational Content</h3>
+                            <p>Creating comprehensive tutorials and learning materials covering Unity basics to advanced game development concepts.</p>
+                            <div class="links">
+                                <a class="btn" href="assets/images/tutorial-1.jpg" target="_blank">View Full Image</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project card popup">
+                        <div class="thumb">
+                            <img src="assets/images/student-work-1.jpg" alt="Student Projects" class="project-image">
+                            <div class="image-placeholder">Student Work</div>
+                        </div>
+                        <div class="meta">
+                            <h3>🌟 Student Success</h3>
+                            <p>Showcasing projects and games created by students under my guidance, demonstrating effective teaching methodologies.</p>
+                            <div class="links">
+                                <a class="btn" href="assets/images/student-work-1.jpg" target="_blank">View Full Image</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Testimonials -->
+                <div style="margin-top: 3rem;">
+                    <div class="section-title" style="font-size: 1.2rem;">Student Testimonials</div>
+                    <div class="projects-grid">
+                        <div class="card popup">
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                <div style="font-size: 2rem;">⭐</div>
+                                <div>
+                                    <strong>Amazing Mentor!</strong>
+                                    <div style="color: var(--accent-primary);">★★★★★</div>
+                                </div>
+                            </div>
+                            <p style="font-style: italic; color: var(--text-secondary);">
+                                "Oluwasemilore's guidance helped me publish my first game on Google Play. Her practical approach to teaching Unity is incredible!"
+                            </p>
+                        </div>
+
+                        <div class="card popup">
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                <div style="font-size: 2rem;">💫</div>
+                                <div>
+                                    <strong>Patient & Knowledgeable</strong>
+                                    <div style="color: var(--accent-primary);">★★★★★</div>
+                                </div>
+                            </div>
+                            <p style="font-style: italic; color: var(--text-secondary);">
+                                "The workshops transformed my understanding of game design. I went from beginner to creating my own game in weeks!"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resume Section -->
+        <section id="resume">
+            <div class="wrap">
+                <div class="section-title">
+                    <span class="section-icon">📄</span>
+                    Resume
+                </div>
+                <div class="card popup resume-card">
+                    <div class="resume-info">
+                        <strong>Resume (PDF)</strong>
+                        <p>Download my resume to learn more about my experience and skills in game development and UI/UX design.</p>
+                    </div>
+                    <div class="resume-action">
+                        <a class="btn" href="assets/Oluwasemilore CV.pdf" download>Download Resume</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="wrap">
+                <div class="section-title">
+                    <span class="section-icon">📞</span>
+                    Contact
+                </div>
+                <div class="contact-grid">
+                    <div class="card popup contact-form-card">
+                        <h3>Bring your ideas — let's bring it to life</h3>
+                        <p class="contact-description">You can DM me or use the form to send a message. I usually reply within a few days.</p>
+                        <form action="https://formspree.io/f/xvgwnwdl" id="contactForm" name="contact" method="POST" class="contact-form">
+                            <input name="name" placeholder="Your name" required>
+                            <input name="email" placeholder="Your email" required>
+                            <textarea name="message" placeholder="Tell me about your project" rows="5"></textarea>
+                            <div class="form-actions">
+                                <button type="submit" class="btn">Send Message</button>
+                                <a class="btn btn-social" href="https://www.instagram.com/pelumi_ademo" target="_blank">Instagram</a>
+                                <a class="btn btn-social" href="https://www.linkedin.com/in/oluwasemilore-ademo" target="_blank">LinkedIn</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap footer-content">
+            <div class="footer-copyright">© 2025 Oluwasemilore Oluwawapelumi Ademo</div>
+            <div class="footer-built">
+                <span class="footer-icon">❤️</span>
+                Built with passion — React
+            </div>
+        </div>
+    </footer>
+
+    <!-- Figma Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-frame">
+            <div class="modal-top">
+                <strong>Figma Preview</strong>
+                <button id="closeModal" class="btn btn-primary">Close</button>
+            </div>
+            <div class="modal-content" id="modalContent">
+                <!-- Content will be populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/sounds.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/parallax.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
